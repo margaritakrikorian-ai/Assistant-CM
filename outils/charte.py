@@ -25,24 +25,39 @@ SIGNATURE = 'la cucina autentica · dal 1992'
 ADRESSE = '8 rue du 24 Août · Cannes'
 COMPTE = '@dalaura.cannes'
 
-# Filtre photo naturel : balance des blancs d'origine, contraste doux,
-# vibrance légère, aucun réchauffement, aucun flou.
-FILTRE = dict(contraste=1.05, saturation=1.06, nettete=1.15)
-# Équivalent ffmpeg pour les vidéos
-FILTRE_FFMPEG = 'eq=contrast=1.05:saturation=1.06,unsharp=3:3:0.3'
+# FILTRE « NOMADE » (charte officielle Da Laura depuis le 29/11/2026, choisi par l'utilisatrice
+# sur son réel Canva « Réel Da Laura (style Nomade) ») : base naturelle, couleurs désaturées
+# (saturation x0,66), tons moyens plus profonds (gamma 1,25), noirs relevés à 16/255 (rendu mat
+# de pellicule), grain fin (écart-type 11). Photos nettes, jamais floutées.
+NOMADE = dict(saturation=0.66, gamma=1.25, noir=16, grain=11)
+FILTRE = dict(contraste=1.05, saturation=1.06, nettete=1.15)   # base naturelle avant Nomade
+# Équivalent ffmpeg pour les vidéos (grain qui bouge image par image)
+FILTRE_FFMPEG = ('eq=contrast=1.05:saturation=0.70:gamma=0.80,'
+                 'colorlevels=romin=0.063:gomin=0.063:bomin=0.063,noise=alls=11:allf=t')
 
 
 def police(nom, taille):
-    fichiers = {'manuscrit': 'Caveat-Medium.ttf',
+    fichiers = {'nomade': 'Chango-Regular.ttf', 'lato': 'Lato-Bold.ttf', 'lato_r': 'Lato-Regular.ttf',
+                'manuscrit': 'Caveat-Medium.ttf',
                 'classique': 'CormorantGaramond-Medium.ttf',
                 'italique': 'CormorantGaramond-MediumItalic.ttf'}
     return ImageFont.truetype(os.path.join(POLICES, fichiers[nom]), taille)
 
 
-def filtre(img):
+def filtre(img, grain=True, graine=0):
+    import numpy as np
     img = ImageEnhance.Contrast(img.convert('RGB')).enhance(FILTRE['contraste'])
     img = ImageEnhance.Color(img).enhance(FILTRE['saturation'])
-    return ImageEnhance.Sharpness(img).enhance(FILTRE['nettete'])
+    img = ImageEnhance.Sharpness(img).enhance(FILTRE['nettete'])
+    c = NOMADE; x = np.asarray(img, dtype=np.float64) / 255.0
+    lum = (x * [0.299, 0.587, 0.114]).sum(-1, keepdims=True)
+    x = np.clip(lum + (x - lum) * c['saturation'], 0, 1) ** c['gamma']
+    x = c['noir'] + (255 - c['noir']) * x
+    if grain and c['grain']:
+        h, w = x.shape[:2]
+        g = np.random.default_rng(graine).normal(0, c['grain'], ((h + 1) // 2, (w + 1) // 2, 1))
+        x = x + g.repeat(2, 0).repeat(2, 1)[:h, :w]
+    return Image.fromarray(np.clip(x, 0, 255).astype(np.uint8))
 
 
 def recadrer(img, ratio):
@@ -69,29 +84,32 @@ def _centre(d, y, texte, f, couleur, espace=0):
         d.text(((W - (b[2] - b[0])) / 2 - b[0], y), texte, font=f, fill=couleur)
 
 
-def titre(sortie, ligne1, ligne2=''):
-    """Calque transparent 1080x1920 : titre Caveat + phrase Cormorant, crème, ombre douce."""
-    def dessiner(d, c):
-        _centre(d, 1180, ligne1, police('manuscrit', 120), c)
-        if ligne2:
-            _centre(d, 1335, ligne2, police('italique', 58), c)
-    txt = Image.new('RGBA', (W, H)); dessiner(ImageDraw.Draw(txt), CREME)
-    ombre = Image.new('RGBA', (W, H)); dessiner(ImageDraw.Draw(ombre), (0, 0, 0))
-    ombre.putalpha(ombre.split()[3].filter(ImageFilter.GaussianBlur(12)).point(lambda v: int(v * .8)))
-    degrade = Image.new('RGBA', (W, H)); gd = ImageDraw.Draw(degrade)
-    for y in range(1000, H):
-        gd.line([(0, y), (W, y)], fill=(0, 0, 0, int(110 * min(1, (y - 1000) / 500))))
-    out = Image.new('RGBA', (W, H))
-    for calque in (degrade, ombre, txt):
-        out.alpha_composite(calque)
-    out.save(sortie)
+def titre(sortie, ligne1='DA LAURA', ligne2='ITALIAN FOOD', bas='TABLE BOOKING  ·  04 93 38 40 51'):
+    """Calque 1080x1920 style Nomade : « DA LAURA » au centre en Chango blanc, sous-titre en
+    Lato Bold capitales espacées, réservation en bas. Ombre très légère, pas de cadre ni de logo."""
+    cal = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(cal)
+    t = 170
+    while police('nomade', t).getlength(ligne1) > W * 0.82:
+        t -= 4
+    d.text((W / 2, 1000), ligne1, font=police('nomade', t), fill=(255, 255, 255, 255), anchor='ms')
+    def espace(y, txt, f, e):
+        lg = sum(d.textlength(ch, font=f) for ch in txt) + e * (len(txt) - 1); x = (W - lg) / 2
+        for ch in txt:
+            d.text((x, y), ch, font=f, fill=(255, 255, 255, 255), anchor='ls'); x += d.textlength(ch, font=f) + e
+    if ligne2:
+        espace(1075, ligne2.upper(), police('lato', 40), 6)
+    if bas:
+        espace(H - 150, bas, police('lato', 34), 4)
+    ombre = Image.new('RGBA', (W, H))
+    ombre.putalpha(cal.split()[3].filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * .3)))
+    Image.alpha_composite(ombre, cal).save(sortie)
 
 
 def fin(sortie):
     """Carte de fin : fond crème, triangle, DA LAURA, signature, Réserve ta table, vichy."""
     im = Image.new('RGB', (W, H), CREME); d = ImageDraw.Draw(im); cx = W // 2
     d.polygon([(cx - 70, 560), (cx + 70, 560), (cx, 680)], outline=ROUGE, width=3)
-    _centre(d, 740, 'DA LAURA', police('classique', 128), ROUGE, espace=14)
+    _centre(d, 740, 'DA LAURA', police('nomade', 118), ROUGE)
     _centre(d, 905, SIGNATURE, police('italique', 50), BRUN)
     d.line([(cx - 90, 1010), (cx + 90, 1010)], fill=OR_DOUX, width=2)
     _centre(d, 1050, 'Réserve ta table', police('manuscrit', 96), ROUGE)

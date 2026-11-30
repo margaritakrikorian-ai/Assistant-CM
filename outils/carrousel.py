@@ -12,7 +12,7 @@ plan.json :
     ...
   ]
 }
-Photos à leur taille réelle (jamais agrandies au-delà de leur définition), filtre naturel,
+Photos à leur taille réelle (jamais agrandies au-delà de leur définition), filtre Nomade,
 nom du plat discret en bas, carte de fin crème ajoutée automatiquement.
 """
 import json, os, sys

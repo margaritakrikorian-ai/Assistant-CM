@@ -50,34 +50,35 @@ Réponds en français.
 - Instagram feed : 4:5 (1080×1350). Reels / TikTok / Stories : 9:16 (1080×1920).
 - Zones sûres 9:16 : garder le sujet et le texte hors des ~250 px du haut et ~350 px du bas.
 
-## CHARTE GRAPHIQUE VALIDÉE (à appliquer à TOUT ce qu'elle envoie)
-Validée le 26/11/2026 sur les 3 Reels « La cucina autentica », « Le geste du chef »,
-« La pause douceur ». Source : document « Charte graphique Da Laura » dans son Google Drive
-(dossier DA Laura > 04 - Documents). Outils prêts dans `outils/`, polices dans `charte/polices/`.
+## CHARTE GRAPHIQUE DA LAURA : STYLE « NOMADE » (officielle depuis le 29/11/2026, à appliquer à TOUT)
+Choisie par l'utilisatrice sur son réel Canva « Réel Da Laura (style Nomade) ». Même charte que la
+session « DA LAURA assistant » (branche `claude/community-manager-project-t2ok9r`, fichiers
+`docs/charte-da-laura.md` et `outils/charte_photo.py`) : en cas de doute, cette branche fait foi.
+Ce rendu appartient à Da Laura seulement : jamais pour un autre client.
 
+- **Filtre photo ET vidéo « Nomade »** : base naturelle (contraste +5 %, vibrance légère), puis
+  saturation ×0,66, tons moyens plus profonds (gamma 1,25), noirs relevés à 16/255 (rendu mat de
+  pellicule), grain fin (écart-type 11, qui bouge en vidéo). Photos nettes, jamais floutées.
+  Code : `outils/charte.py` (`filtre()`, `FILTRE_FFMPEG`).
+- **Typographie** : « DA LAURA » en **Chango** (capitales épaisses, blanc sur photo, rouge #8E1D1D sur
+  crème) ; sous-titre « ITALIAN FOOD » (ou « RESTAURANT ITALIEN ») en **Lato Bold** capitales espacées ;
+  « TABLE BOOKING · 04 93 38 40 51 » en Lato Bold en bas. Caveat (manuscrit) et Cormorant Garamond
+  (italique) restent pour les petites phrases et la signature « la cucina autentica · dal 1992 ».
+  Polices dans `charte/polices/`.
 - **Couleurs** : rouge enseigne #8E1D1D, crème #F1E6D3, brun chaud #4A3428, or craie #F2D98B,
-  or doux #B8925A, rouge vin #7A1F2B, vert olive #5C6B3C.
-- **Polices** : Caveat (manuscrit, comme l'ardoise) pour les titres ; Cormorant Garamond
-  (capitales espacées pour « DA LAURA », italique pour les petites phrases et la signature).
-- **Signature** : « DA LAURA · la cucina autentica · dal 1992 », triangle pointe en bas,
-  motif vichy rouge et crème.
-- **Filtre photo naturel** : couleurs et balance des blancs d'origine, contraste doux (+5 %),
-  vibrance légère (+6 %), netteté conservée. Jamais de rendu jaune/chaud, jamais de lissage.
-- **Photos** : `python3 outils/charte.py photo entrée.jpg sortie.jpg --format 4:5` (feed)
-  ou `--format 9:16` (story).
-- **Carrousels** : `python3 outils/carrousel.py plan.json dossier/` → 4:5, photos jamais agrandies,
-  titre Caveat sur la 1re, nom du plat discret en bas, carte de fin crème + vichy.
-- **NETTETÉ** : vérifier chaque photo à 100 % avant usage ; préférer les versions HD du
-  dossier « Shooting pro - photos retouchées (1080x1350) » aux copies du compte Instagram (floues).
-- **Reels** : `python3 outils/reel.py plan.json sortie.mp4` → 9:16, 17-20 s, 8-9 plans de 2 s,
-  zoom lent alterné avant/arrière, fondus doux 0,45 s, titre Caveat + phrase Cormorant en crème
-  sur le 1er plan (bas de l'image, dégradé discret), carte de fin crème « DA LAURA · Réserve ta
-  table · 8 rue du 24 Août · Cannes · @dalaura.cannes » + bande vichy. Pas de musique intégrée :
-  elle l'ajoute dans l'app (mandoline/swing italien sur Instagram, son tendance sur TikTok).
-- **Contenus** : Cannes uniquement (ne jamais mélanger avec Mougins : balcon/collines,
-  salle aux perroquets = Mougins). Images Cannes : Drive > DA Laura > 05 - Photos du restaurant
-  > « Photos du compte Instagram (recadrées et retouchées) ».
-- Légendes et thèmes : Drive > DA Laura > 01 - Réels et le calendrier éditorial de décembre.
+  or doux #B8925A, rouge vin #7A1F2B, vert olive #5C6B3C ; fonds presque noirs mats pour le rendu Nomade.
+- **Photos** : `python3 outils/charte.py photo entrée.jpg sortie.jpg --format 4:5` (ou `9:16`).
+- **Carrousels** : `python3 outils/carrousel.py plan.json dossier/` (4:5, photos jamais agrandies).
+- **Reels** : `python3 outils/reel.py plan.json sortie.mp4` → 9:16, filtre Nomade + grain, titre Nomade
+  centré (DA LAURA / ITALIAN FOOD / TABLE BOOKING) sur le 1er plan, zoom lent, fondus doux, carte de
+  fin crème. Modèle « flash » (photos toutes les 0,5 s) : `outils/intro_flash.py` sur l'autre branche.
+  Musique ajoutée dans l'app.
+- **NETTETÉ** : vérifier chaque photo à 100 % ; jamais les copies 374 px du compte Instagram.
+- **Contenus** : Cannes uniquement. Photos HD de Cannes : Drive > DA Laura > 05 - Photos du
+  restaurant > « Shooting Cannes - filtre Da Laura (Nomade) » (59 photos). Le dossier
+  « Photo DA LAURA » contient surtout le shooting de Mougins (enseigne Vaste Horizon) : ne pas
+  l'utiliser pour Cannes.
+- Codes + prompt réutilisable (ChatGPT) : `charte/PROMPT_FILTRE_REELS.md`.
 
 ## Prompts enregistrés
 - **/flying-plating** : plat qui flotte devant le décor de Cannes → `.claude/skills/flying-plating/SKILL.md`

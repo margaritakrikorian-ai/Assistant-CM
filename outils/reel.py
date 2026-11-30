@@ -5,7 +5,7 @@ Usage :
 
 plan.json :
 {
-  "titre": ["La pausa dolce", "une douceur pour finir"],
+  "titre": ["DA LAURA", "ITALIAN FOOD"],
   "plans": [
     {"src": "photo.jpg", "d": 3.2},
     {"src": "video.mov", "d": 2.2, "debut": 0.5},
@@ -13,7 +13,7 @@ plan.json :
   ]
 }
 Le titre s'affiche sur le premier plan, la carte de fin est ajoutée automatiquement.
-Zoom lent alterné (avant / arrière), fondus de 0,45 s, filtre naturel de la charte, sans musique
+Zoom lent alterné (avant / arrière), fondus de 0,45 s, filtre Nomade de la charte (grain inclus), sans musique
 (la musique s'ajoute dans Instagram ou TikTok).
 """
 import json, os, subprocess, sys, tempfile
@@ -55,7 +55,7 @@ def plan(src, d, sortie, zoom_avant, calque=None, debut=0.0, fin=False):
 
 def monter(config, sortie):
     tmp = tempfile.mkdtemp()
-    calque = os.path.join(tmp, 'titre.png'); charte.titre(calque, *config['titre'])
+    calque = os.path.join(tmp, 'titre.png'); charte.titre(calque, *config.get('titre', ['DA LAURA', 'ITALIAN FOOD']))
     carte = os.path.join(tmp, 'fin.png'); charte.fin(carte)
     fichiers, durees = [], []
     plans = config['plans'] + [{'src': carte, 'd': 3.0, 'fin': True}]
