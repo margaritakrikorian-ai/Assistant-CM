@@ -41,6 +41,8 @@ L'utilisatrice travaille sur iPad et retrouve tout dans son **Google Drive**, do
 | 03 - Publications | `1-CvcCdnGGtEh6FZM34ESJ5kFjOqr4ZJg` |
 | 04 - Documents | `10fFNAWeq5ATqDy0P_nnCCN-yUj8_kL2C` |
 | 05 - Photos du restaurant | `1AtJYepSt_eqSD6IU0vlkLDDbjbzO1oj-` |
+| 05 › Shooting Cannes - filtre Da Laura (Nomade), 59 photos | `1DtuGFycmACYUyUvOf-lHIzDqALIV5y4K` |
+| 01 › Réel Da Laura (style Nomade) - Italian Food | `1MYKqaYCRO-brV4B3tZrbaWDEdAIkFrSk` |
 
 - Envoi par `create_file` avec une référence `sha256:<empreinte>:<chemin>` (empreinte calculée avant l'appel). Limite d'environ 3 Mo par fichier : au-delà, envoyer le fichier dans la conversation.
 - Dans le dépôt : `photos/<marque>/`, `publications/<marque>/`, `stories/<marque>/`, `reels/<marque>/`, `calendriers/`.
