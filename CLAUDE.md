@@ -50,6 +50,11 @@ Réponds en français.
 - Instagram feed : 4:5 (1080×1350). Reels / TikTok / Stories : 9:16 (1080×1920).
 - Zones sûres 9:16 : garder le sujet et le texte hors des ~250 px du haut et ~350 px du bas.
 
+## RÈGLE AUTOMATIQUE (demandée le 30/11/2026)
+Dès qu'elle parle de charte, de filtre, de retouche ou de modifier une photo/vidéo, ou dès qu'elle
+envoie une photo ou une vidéo : appliquer AUTOMATIQUEMENT, sans le lui demander, le filtre Nomade
+et la typographie Nomade (Chango / Lato Bold, couleurs ci-dessous) décrits juste après.
+
 ## CHARTE GRAPHIQUE DA LAURA : STYLE « NOMADE » (officielle depuis le 29/11/2026, à appliquer à TOUT)
 Choisie par l'utilisatrice sur son réel Canva « Réel Da Laura (style Nomade) ». Même charte que la
 session « DA LAURA assistant » (branche `claude/community-manager-project-t2ok9r`, fichiers
