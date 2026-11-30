@@ -139,3 +139,11 @@ Da Laura est un restaurant italien à Cannes. On y sert une cuisine italienne g�
 - Style de bio voulu par l'utilisatrice : **un emoji au début de chaque ligne**, ton convivial.
 - Lien de réservation : https://wa.me/33493384051?text=Bonjour%20Da%20Laura%2C%20je%20souhaite%20r%C3%A9server%20une%20table%20pour%20 (WhatsApp Business à activer sur le 04 93 38 40 51 ; à confirmer).
 - Bouton WhatsApp dans les options de contact du profil. Aperçu : https://claude.ai/artifact/Qbnvz1i5M4xu7jeyuMe9rc
+
+
+## Légendes : préférences de l'utilisatrice (30/11/2026)
+
+- Légende en français, puis la même en anglais, séparées par une ligne vide et 🇬🇧. Aucun caractère invisible ni code spécial pour créer l'espace.
+- Fin de légende : « 📍 8 rue du 24 Août, Cannes » puis « 📞 Réservations : 04 93 38 40 51 ou en DM 💌 » (anglais : « Bookings: 04 93 38 40 51 or by DM 💌 »). Numéro sans indicatif +33.
+- Carrousels : « Fais défiler les photos » (pas « glisse »). Anglais naturel : « save you a table » (pas « keep »).
+- Ton très convivial, sans formule maladroite (refusé : « il reste toujours un peu de pâtes pour toi »).
