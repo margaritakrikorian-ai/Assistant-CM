@@ -52,6 +52,7 @@ L'utilisatrice travaille sur iPad et retrouve tout dans son **Google Drive**, do
 - Connecteur Buffer actif : organisation « My organization » (`6b095fcbc212d75888a851ff`), canal Instagram @dalaura.cannes (`6b0c31fa8541f09ecbe4a96b`, compte professionnel). Fuseau Europe/Paris. Les 2 pages Facebook sont déconnectées (Facebook hors contrat).
 - Buffer a besoin d'un lien public par photo : déposer les visuels dans un sous-dossier de 03 - Publications, l'ouvrir en lecture par lien, utiliser `https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t`. Garder le partage ouvert jusqu'à la publication, puis le refermer (Partager › Accès général › Limité).
 - Programmé : carrousel « Bienvenue chez Da Laura », mardi 1er décembre 2026 à 18h30 (post Buffer `6b0d81bfea8d93e800de7f93`, photos dans 03 › « Carrousel 01-12 - Bienvenue chez Da Laura (Buffer) »).
+- Programmé : post « Laura » jeudi 3 décembre 11h30 (Buffer `6b0d86e27ab83fa5681fea79`, photo dans 03 › « Post 03-12 - Laura (Buffer) ») ; réel « DA LAURA · Italian Food » samedi 5 décembre 18h00 (Buffer `6b0d86e7e3ada334c9cf4d1d`, vidéo 720p partagée par lien : 01 › Réel… › `1Yxdq4aGxpufR3w2RAi8t0MW2ScBsRb7c`).
 - Offre gratuite Buffer : 10 publications programmées au maximum en même temps.
 
 ## 4. Outils disponibles
