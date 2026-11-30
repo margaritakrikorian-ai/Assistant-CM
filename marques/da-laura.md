@@ -143,7 +143,7 @@ Da Laura est un restaurant italien à Cannes. On y sert une cuisine italienne g�
 
 ## Légendes : préférences de l'utilisatrice (30/11/2026)
 
-- Légende en français, puis la même en anglais, séparées par une ligne vide et 🇬🇧. Aucun caractère invisible ni code spécial pour créer l'espace.
+- Toujours une traduction anglaise sous chaque légende française : français, ligne vide, 🇬🇧, anglais, puis les hashtags. Aucun caractère invisible ni code spécial pour créer l'espace.
 - Fin de légende : « 📍 8 rue du 24 Août, Cannes » puis « 📞 Réservations : 04 93 38 40 51 ou en DM 💌 » (anglais : « Bookings: 04 93 38 40 51 or by DM 💌 »). Numéro sans indicatif +33.
 - Carrousels : « Fais défiler les photos » (pas « glisse »). Anglais naturel : « save you a table » (pas « keep »).
 - Ton très convivial, sans formule maladroite (refusé : « il reste toujours un peu de pâtes pour toi »).

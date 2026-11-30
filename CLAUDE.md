@@ -49,7 +49,7 @@ L'utilisatrice travaille sur iPad et retrouve tout dans son **Google Drive**, do
 | 04 - Documents | `10fFNAWeq5ATqDy0P_nnCCN-yUj8_kL2C` |
 | 05 - Photos du restaurant | `1AtJYepSt_eqSD6IU0vlkLDDbjbzO1oj-` |
 | 05 › Shooting Cannes - filtre Da Laura (Nomade), 59 photos | `1DtuGFycmACYUyUvOf-lHIzDqALIV5y4K` |
-| 04 › Calendrier Da Laura - décembre 2026 (à envoyer à Laura).pdf, version actuelle | `1BYZp3uSPerLzKqDxAsNLSkQdVlua2Xc_` |
+| 04 › Calendrier Da Laura - décembre 2026 (à envoyer à Laura).pdf, version actuelle | `1i0558EfryiJOG-gQtTby7rL6KUJ1ZnK6` |
 | 01 › Réel Da Laura (style Nomade) - Italian Food | `1MYKqaYCRO-brV4B3tZrbaWDEdAIkFrSk` |
 
 - Envoi par `create_file` avec une référence `sha256:<empreinte>:<chemin>` (empreinte calculée avant l'appel). Limite d'environ 3 Mo par fichier : au-delà, envoyer le fichier dans la conversation.
@@ -59,6 +59,7 @@ L'utilisatrice travaille sur iPad et retrouve tout dans son **Google Drive**, do
 
 - Page de validation de décembre : https://claude.ai/artifact/9fov68Ryws2ahAF8FGzD6B (case « Je valide » + remarques pour chaque publication, les stories et un mot général). Réponses dans la base de la page, collection `validations` (documents p0 à p9, stories, general : `ok`, `note`, `at`). Les lire avec `ArtifactData` (action list) quand l'utilisatrice demande ce que Laura a répondu.
 - Laura ne peut répondre que si l'utilisatrice partage la page avec elle (menu Partager, droit d'utiliser la page) et qu'elle est connectée à un compte Claude.
+- Légendes de décembre (source unique, français puis 🇬🇧 anglais) : `calendriers/legendes-decembre-2026.py`. Les légendes modifiées par l'utilisatrice dans Buffer font foi : relire Buffer (`list_posts` statut scheduled) avant de régénérer le calendrier.
 - Carrousels : toujours finir sur la douceur (dessert en dernière photo).
 
 ## 3 bis. Programmation avec Buffer (30/11/2026)
