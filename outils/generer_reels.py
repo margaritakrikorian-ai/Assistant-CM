@@ -62,7 +62,7 @@ def image_plan(photo, chemin_attendu, description, sortie):
     if photo:
         img = ImageOps.exif_transpose(Image.open(photo)).convert("RGB")
         img = ImageOps.fit(img, (W * 2, H * 2), method=Image.LANCZOS, centering=(0.5, 0.45))
-        img = appliquer_charte(img)  # même rendu de couleur sur toutes les photos
+        img = appliquer_charte(img, "da-laura")  # même rendu de couleur sur toutes les photos
     else:
         img, _ = fond(STORY, None, chemin_attendu, description)
         img = img.resize((W * 2, H * 2), Image.LANCZOS)

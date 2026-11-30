@@ -20,6 +20,7 @@ W, H, FPS = 1080, 1920, 30
 PHOTOS = [("table-assiettes-peintes", .5), ("facade-terrasse", .5), ("chef-dressage-4", .55), ("pates-ragu", .5), ("palourdes", .5),
           ("mur-rose-cadres", .5), ("risotto-safran-table", .5), ("gnocchi-roules", .5), ("poele-flamme-pates", .5), ("cappuccino-coeur", .5)]
 PAS = 0.5
+SOUS_TITRE = "ITALIAN FOOD"  # demandé par l'utilisatrice le 28/11/2026 (au lieu de « RESTAURANT ITALIEN »)
 
 
 def police(nom, t, poids=None):
@@ -31,11 +32,8 @@ def police(nom, t, poids=None):
 
 def prepare(nom, cy):
     im = ImageOps.exif_transpose(Image.open(R / f"photos/da-laura/cannes/{nom}.jpg")).convert("RGB")
-    im = appliquer_charte(ImageOps.fit(im, (int(W * 1.06), int(H * 1.06)), Image.LANCZOS, centering=(0.5, cy)))
-    im = ImageEnhance.Color(im).enhance(0.88)
-    a = np.asarray(im).astype(np.float32)
-    a = a * 0.86 + 14                                                   # noirs légèrement relevés (rendu pellicule)
-    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+    # charte « Nomade » (le grain est ajouté image par image dans la vidéo, il bouge)
+    return appliquer_charte(ImageOps.fit(im, (int(W * 1.06), int(H * 1.06)), Image.LANCZOS, centering=(0.5, cy)), "da-laura", grain=False)
 
 
 def titre():
@@ -46,12 +44,20 @@ def titre():
         t -= 4
     f1, f2 = police("Chango-Regular.ttf", t), police("Lato-Bold.ttf", 40)
     d.text((W / 2, 1000), "DA LAURA", font=f1, fill=(255, 255, 255, 255), anchor="ms")  # même place et même style que « NOMADE »
-    s, e = "RESTAURANT ITALIEN", 4
+    s, e = SOUS_TITRE, 6
     lg = sum(d.textlength(c, font=f2) for c in s) + e * (len(s) - 1)
     x = (W - lg) / 2
     for c in s:
         d.text((x, 1075), c, font=f2, fill=(255, 255, 255, 255), anchor="ls")
         x += d.textlength(c, font=f2) + e
+    # en bas : réservation
+    f3 = police("Lato-Bold.ttf", 34)
+    s3, e3 = "TABLE BOOKING  ·  04 93 38 40 51", 4
+    lg = sum(d.textlength(c, font=f3) for c in s3) + e3 * (len(s3) - 1)
+    x = (W - lg) / 2
+    for c in s3:
+        d.text((x, H - 150), c, font=f3, fill=(255, 255, 255, 255), anchor="ls")
+        x += d.textlength(c, font=f3) + e3
     ombre = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ombre.putalpha(cal.split()[3].filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * 0.3)))
     return Image.alpha_composite(ombre, cal)
@@ -71,7 +77,7 @@ def rendre(sortie, avec_texte):
             cw, ch = im.width / z, im.height / z
             fr = im.resize((W, H), Image.BILINEAR, box=((im.width - cw) / 2, (im.height - ch) / 2, (im.width + cw) / 2, (im.height + ch) / 2))
             a = np.asarray(fr).astype(np.int16)
-            a += rng.normal(0, 9, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1).astype(np.int16)  # grain qui bouge
+            a += rng.normal(0, 11, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1).astype(np.int16)  # grain qui bouge
             fr = Image.fromarray(a.clip(0, 255).astype(np.uint8)).convert("RGBA")
             if t_cal:
                 fr = Image.alpha_composite(fr, t_cal)
@@ -86,3 +92,12 @@ if __name__ == "__main__":
     out.mkdir(parents=True, exist_ok=True)
     rendre(out / "da-laura-intro.mp4", True)
     rendre(out / "da-laura-intro-fond.mp4", False)
+    # les photos du réel, une par une, avec le titre (pour Drive)
+    t_cal = titre()
+    (out / "photos").mkdir(exist_ok=True)
+    for i, (n, cy) in enumerate(PHOTOS, 1):
+        im = prepare(n, cy)
+        a = np.asarray(im).astype(np.int16) + np.random.default_rng(i).normal(0, 11, (im.height // 2 + 1, im.width // 2 + 1, 1)).repeat(2, 0).repeat(2, 1)[:im.height, :im.width].astype(np.int16)
+        im = Image.fromarray(a.clip(0, 255).astype(np.uint8))
+        im = im.crop(((im.width - W) // 2, (im.height - H) // 2, (im.width - W) // 2 + W, (im.height - H) // 2 + H)).convert("RGBA")
+        Image.alpha_composite(im, t_cal).convert("RGB").save(out / "photos" / f"{i:02d}-{n}.jpg", quality=92)

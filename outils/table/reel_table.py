@@ -48,7 +48,7 @@ def lumiere(img):
 def poser(fond, plat, largeur, cx, cy, angle):
     p = Image.open(PLATS / f"{plat}.png").convert("RGBA")
     p = p.resize((largeur, int(p.height * largeur / p.width)), Image.LANCZOS)
-    rgb = appliquer_charte(p.convert("RGB"))
+    rgb = appliquer_charte(p.convert("RGB"), "da-laura")
     rgb.putalpha(p.getchannel("A"))
     p = rgb.rotate(angle, Image.BICUBIC, expand=True)
     a = p.getchannel("A")

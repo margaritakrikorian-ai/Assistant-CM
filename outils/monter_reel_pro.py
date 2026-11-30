@@ -44,7 +44,7 @@ def charger(src, taille, centre=(0.5, 0.45)):
     im = ImageOps.exif_transpose(Image.open(RACINE / src)).convert("RGB")
     im = ImageOps.fit(im, taille, Image.LANCZOS, centering=centre)
     im = im.filter(ImageFilter.UnsharpMask(radius=1.6, percent=60, threshold=2))
-    return appliquer_charte(im)
+    return appliquer_charte(im, "da-laura")
 
 
 # ---------- scènes ----------

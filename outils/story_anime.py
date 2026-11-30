@@ -36,7 +36,7 @@ def fond(photo, centre=(0.5, 0.5), zoom=0.62):
     cw, ch = w * zoom, h * zoom
     cx, cy = w * centre[0], h * centre[1]
     im = im.crop((int(cx - cw / 2), int(cy - ch / 2), int(cx + cw / 2), int(cy + ch / 2)))
-    im = appliquer_charte(ImageOps.fit(im, (int(W * 1.06), int(H * 1.06)), Image.LANCZOS))
+    im = appliquer_charte(ImageOps.fit(im, (int(W * 1.06), int(H * 1.06)), Image.LANCZOS), "da-laura")
     im = im.filter(ImageFilter.GaussianBlur(3.5))  # flou léger : on devine encore bien le détail
     return ImageEnhance.Brightness(im).enhance(0.8)
 

@@ -43,7 +43,7 @@ def plan_photo(p, sortie):
     cx, cy = p.get("centre", [0.5, 0.45])
     img = ImageOps.fit(src, (W * 2, H * 2), Image.LANCZOS, centering=(cx, cy))
     img = img.filter(ImageFilter.UnsharpMask(radius=2.4, percent=70, threshold=2))
-    img = appliquer_charte(img)
+    img = appliquer_charte(img, "da-laura")
     tmp = sortie.with_suffix(".png")
     img.save(tmp)
     n = int(round(p["duree"] * FPS))

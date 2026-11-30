@@ -135,7 +135,7 @@ def fond(taille, photo, chemin_attendu, description):
         img = ImageOps.exif_transpose(img).convert("RGB")
         # recadrage centré sans déformation, ré-échantillonnage de qualité (photo nette)
         img = ImageOps.fit(img, taille, method=Image.LANCZOS, centering=(0.5, 0.45))
-        return appliquer_charte(img), False  # même rendu de couleur sur toutes les photos
+        return appliquer_charte(img, "da-laura"), False  # même rendu de couleur sur toutes les photos
     w, h = taille
     img = Image.new("RGB", taille, CREME)
     d = ImageDraw.Draw(img)

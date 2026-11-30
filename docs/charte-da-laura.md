@@ -55,3 +55,11 @@ Règles :
 ## 5. Le rythme
 
 Contrat Essentielle adapté : **20 stories « Piatti del giorno » par mois**, du mardi au samedi (à confirmer). Les plats du jour sont récupérés au restaurant une fois par semaine, avec leurs jours, puis les images sont livrées prêtes à publier.
+
+
+## Mise à jour du 29/11/2026 : filtre et réels « Nomade » (prioritaire sur ce qui précède)
+
+À la demande de l'utilisatrice, la charte photo et vidéo de Da Laura reprend le rendu du réel Canva « Nomade » qu'elle a choisi. Ce rendu appartient à **Da Laura seulement**.
+
+- **Filtre photo et vidéo** : couleurs désaturées (saturation × 0,66), tons moyens plus profonds, noirs légèrement relevés (rendu mat de pellicule), grain fin. Photos nettes, sans flou ajouté. Code : `appliquer_charte(img, "da-laura")` dans `outils/charte_photo.py`.
+- **Réels de marque** : photos qui défilent toutes les 0,5 s, grain qui bouge, et au centre « DA LAURA » en capitales épaisses blanches (police Chango), « ITALIAN FOOD » en dessous (Lato Bold espacé), « TABLE BOOKING · 04 93 38 40 51 » en bas. Aucun logo.

@@ -52,7 +52,7 @@ def date_fr(d):
 def modele(date, photo, sortie):
     d = datetime.date.fromisoformat(date)
     src = ImageOps.exif_transpose(Image.open(RACINE / f"photos/da-laura/cannes/{photo}.jpg")).convert("RGB")
-    img = appliquer_charte(ImageOps.fit(src, (W, H), Image.LANCZOS, centering=(0.5, 0.45))).convert("RGBA")
+    img = appliquer_charte(ImageOps.fit(src, (W, H), Image.LANCZOS, centering=(0.5, 0.45)), "da-laura").convert("RGBA")
     # léger dégradé sombre en haut pour la lisibilité du titre (la photo reste nette)
     grad = Image.new("L", (1, H))
     for y in range(H):

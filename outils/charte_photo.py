@@ -1,4 +1,10 @@
-"""Filtre photo « charte Da Laura » : le même rendu de couleur sur toutes les photos.
+"""Filtres photo PAR MARQUE (le projet sert à tous les clients de l'utilisatrice).
+
+- Da Laura (depuis le 29/11/2026) : rendu « Nomade », celui du réel Canva choisi par l'utilisatrice
+  (couleurs désaturées, tons profonds, noirs mats, grain). Réservé à Da Laura, aucun autre client.
+- Autres marques : rendu naturel neutre ci-dessous, tant qu'aucun filtre ne leur est attribué.
+
+Ancien texte (filtre naturel, base de tous les rendus) :
 
 Rendu NATUREL, fidèle aux photos déjà publiées sur le compte (choix de l'utilisatrice, 24/11/2026 :
 l'ancien filtre chaud et doré était « trop jaune ») :
@@ -13,7 +19,7 @@ Utilisation :
 Les copies filtrées sont rangées dans photos/<marque>/charte/<même chemin>, les originaux ne sont jamais modifiés.
 Les générateurs (stories plats du jour) appliquent ce filtre automatiquement.
 
-Dans le code :  from charte_photo import appliquer_charte ; img = appliquer_charte(img)
+Dans le code :  from charte_photo import appliquer_charte ; img = appliquer_charte(img, "<marque>")
 """
 import sys
 from pathlib import Path
@@ -52,8 +58,43 @@ def _rgb(h, s, v):
     return out
 
 
-def appliquer_charte(img, c=CHARTE):
-    """Renvoie une copie de l'image (PIL, RGB) avec le rendu de couleur de la charte (naturel)."""
+# --- CHARTE « NOMADE » (choix de l'utilisatrice, 29/11/2026) : rendu du réel Canva « Nomade » qu'elle aime ---
+# Couleurs un peu désaturées, tons moyens plus profonds, noirs légèrement relevés (rendu pellicule mat), grain fin.
+# Mesuré sur le réel Nomade : saturation moyenne 0,30, noirs vers 16/255, hautes lumières conservées.
+NOMADE = {"saturation": 0.66, "gamma": 1.25, "noir": 16, "grain": 11}
+
+
+def appliquer_nomade(img, c=NOMADE, grain=True, graine=0):
+    """Filtre officiel de la charte depuis le 29/11/2026 : le rendu « Nomade ». Base : couleurs naturelles."""
+    x = np.asarray(appliquer_naturel(img), dtype=np.float64) / 255.0
+    lum = (x * [0.299, 0.587, 0.114]).sum(-1, keepdims=True)
+    x = lum + (x - lum) * c["saturation"]
+    x = np.clip(x, 0, 1) ** c["gamma"]
+    x = (c["noir"] + (255 - c["noir"]) * x)
+    if grain and c["grain"]:
+        h, w = x.shape[:2]
+        g = np.random.default_rng(graine).normal(0, c["grain"], ((h + 1) // 2, (w + 1) // 2, 1))
+        x = x + g.repeat(2, 0).repeat(2, 1)[:h, :w]
+    return Image.fromarray(np.clip(x, 0, 255).astype(np.uint8))
+
+
+# Filtre propre à CHAQUE client (le projet sert à toutes les marques de l'utilisatrice).
+# Le rendu « Nomade » appartient à Da Laura seulement : ne jamais l'appliquer à un autre client.
+FILTRES_PAR_MARQUE = {
+    "da-laura": "nomade",
+    # "autre-marque": "naturel",  ← ajouter ici chaque nouveau client et son filtre
+}
+
+
+def appliquer_charte(img, marque=None, grain=True):
+    """Filtre de la charte de la marque. Sans marque connue : rendu naturel neutre (aucun style imposé)."""
+    if FILTRES_PAR_MARQUE.get(marque) == "nomade":
+        return appliquer_nomade(img, grain=grain)
+    return appliquer_naturel(img)
+
+
+def appliquer_naturel(img, c=CHARTE):
+    """Ancien filtre naturel (24/11/2026), conservé comme base du rendu Nomade."""
     x = np.asarray(img.convert("RGB"), dtype=np.float64) / 255.0
     s = x * x * (3 - 2 * x)
     x = (1 - c["contraste_s"]) * x + c["contraste_s"] * s
@@ -70,7 +111,7 @@ def creer_hald(chemin=RACINE / "outils" / "charte-da-laura-hald.png", niveau=8):
     r, g, b = i % n, (i // n) % n, i // (n * n)
     px = (np.stack([r, g, b], -1) * 255.0 / (n - 1) + 0.5).astype(np.uint8)
     taille = niveau ** 3
-    appliquer_charte(Image.fromarray(px.reshape(taille, taille, 3))).save(chemin)
+    appliquer_charte(Image.fromarray(px.reshape(taille, taille, 3)), "da-laura", grain=False).save(chemin)
 
 
 def exporter(chemins):
@@ -87,10 +128,11 @@ def exporter(chemins):
         parts = rel.parts
         dest = RACINE.joinpath(*parts[:2], "charte", *parts[2:]).with_suffix(".jpg")
         dest.parent.mkdir(parents=True, exist_ok=True)
-        appliquer_charte(ImageOps.exif_transpose(Image.open(f))).save(dest, quality=97, subsampling=0)
+        marque = parts[1] if parts[0] == "photos" else None  # le filtre dépend du client (dossier photos/<marque>/)
+        appliquer_charte(ImageOps.exif_transpose(Image.open(f)), marque).save(dest, quality=95, subsampling=0)
         print(dest.relative_to(RACINE))
         n += 1
-    print(f"{n} photo(s) passée(s) à la charte Da Laura.")
+    print(f"{n} photo(s) passée(s) à la charte de leur marque.")
 
 
 if __name__ == "__main__":

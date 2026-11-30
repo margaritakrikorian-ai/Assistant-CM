@@ -351,7 +351,7 @@ def fond_net(chemin, taille=(W, H)):
             AVERTISSEMENTS.append(f"{chemin.relative_to(RACINE)} : {o[0]}x{o[1]} px, agrandie ×{echelle:.2f}. "
                                   "Fournir l'original en pleine résolution pour une netteté parfaite.")
             img = img.filter(ImageFilter.UnsharpMask(radius=1.6, percent=80, threshold=2))
-    return appliquer_charte(img)
+    return appliquer_charte(img, "da-laura")
 
 
 PLATS_DU_JOUR = ()

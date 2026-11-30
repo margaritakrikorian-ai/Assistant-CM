@@ -23,6 +23,12 @@ Réponses en français simple, courtes, sans détail technique. Dire toujours pr
 - **Fichiers de l'utilisatrice** : ne jamais modifier ses originaux (Drive « Photo Cannes », « Photo DA LAURA », ses documents à la racine de « DA Laura ») ; pour une retouche demandée, ne changer que ce qui est demandé.
 - **Secrets** : le jeton Instagram n'est jamais écrit dans le code ni demandé dans la conversation (formulaire sécurisé). Guide : `docs/connecter-instagram.md`.
 
+## 2 bis. Filtre et charte vidéo PAR CLIENT (29/11/2026)
+
+- Le projet sert à **tous les clients** de l'utilisatrice : chaque marque a son propre filtre, déclaré dans `FILTRES_PAR_MARQUE` (`outils/charte_photo.py`). Toujours appeler `appliquer_charte(img, "<marque>")`. Une marque sans filtre déclaré reçoit un rendu naturel neutre.
+- **Da Laura, et seulement Da Laura : filtre « Nomade »**, celui du réel Canva « Nomade » qu'elle a choisi (couleurs désaturées, tons profonds, noirs mats, grain fin). À appliquer à **toutes** les photos et vidéos Da Laura : celles qu'elle envoie ici et celles prises dans son Drive. Jamais à un autre client. Vidéos : table `outils/charte-da-laura-hald.png` (`python3 outils/charte_photo.py --hald` après tout changement).
+- Charte des réels Da Laura (modèle « Nomade ») : photos qui défilent toutes les 0,5 s avec grain, « DA LAURA » au centre en capitales épaisses (police Chango, blanche), « ITALIAN FOOD » en dessous, « TABLE BOOKING · 04 93 38 40 51 » en bas. Pas de logo. Outil : `python3 outils/intro_flash.py`. Détail : `docs/charte-da-laura.md`.
+
 ## 3. Où ranger
 
 L'utilisatrice travaille sur iPad et retrouve tout dans son **Google Drive**, dossier **DA Laura** (`1Z8bKtDBsvRybTBql6VrBdMMV8dGjkkps`).

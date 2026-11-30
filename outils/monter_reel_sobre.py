@@ -32,7 +32,7 @@ def clip(p, i, duree, sortie):
     p = p if isinstance(p, dict) else {"source": p}
     src = ImageOps.exif_transpose(Image.open(RACINE / p["source"])).convert("RGB")
     img = ImageOps.fit(src, (W * 2, H * 2), Image.LANCZOS, centering=tuple(p.get("centre", [0.5, 0.5])))
-    img = appliquer_charte(img.filter(ImageFilter.UnsharpMask(radius=2, percent=50, threshold=2)))
+    img = appliquer_charte(img.filter(ImageFilter.UnsharpMask(radius=2, percent=50, threshold=2)), "da-laura")
     png = sortie.with_suffix(".png")
     img.save(png)
     n, a = int(round(duree * FPS)), 0.10

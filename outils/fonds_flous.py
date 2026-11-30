@@ -30,7 +30,7 @@ if __name__ == "__main__":
         w, h = im.size
         im = im.crop((int(l * w), int(t * h), int(r * w), int(b * h)))
         im = ImageOps.fit(im, (W, H), Image.LANCZOS)
-        im = appliquer_charte(im).filter(ImageFilter.GaussianBlur(9))
+        im = appliquer_charte(im, "da-laura").filter(ImageFilter.GaussianBlur(9))
         im = ImageEnhance.Brightness(im).enhance(0.82)
         im.save(out / f"fond-{i:02d}-{nom}.jpg", quality=92)
     print(len(FONDS))

@@ -35,7 +35,7 @@ def police(nom, t, poids=None):
 def photo(nom, maxi=2400):
     im = ImageOps.exif_transpose(Image.open(R / f"photos/da-laura/cannes/{nom}.jpg")).convert("RGB")
     im.thumbnail((maxi, maxi), Image.LANCZOS)
-    return appliquer_charte(im)
+    return appliquer_charte(im, "da-laura")
 
 
 def lisse(x):
@@ -228,7 +228,7 @@ def dolce():
     v = Video("4-dolce-texte-derriere")
     im = ImageOps.exif_transpose(Image.open(R / "photos/da-laura/cannes/tiramisu-fraise.jpg")).convert("RGB")
     im.thumbnail((1600, 1600), Image.LANCZOS)
-    dec = remove(appliquer_charte(im), session=new_session("isnet-general-use"))
+    dec = remove(appliquer_charte(im, "da-laura"), session=new_session("isnet-general-use"))
     dec = dec.crop(dec.split()[3].point(lambda a: 255 if a > 60 else 0).getbbox())
     lw = 720
     dec = dec.resize((lw, int(dec.height * lw / dec.width)), Image.LANCZOS)
