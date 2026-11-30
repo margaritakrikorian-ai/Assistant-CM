@@ -23,7 +23,7 @@ NOIR = (20, 18, 16)
 JOURS = ["LUNDI", "MARDI", "MERCREDI", "JEUDI", "VENDREDI", "SAMEDI", "DIMANCHE"]
 # 20 jours d'ouverture (mardi-samedi, 25 fermé remplacé par le 29) et 20 photos différentes (index de la liste triée)
 DATES = [1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 22, 23, 24, 26, 29]
-PHOTOS = [3, 46, 15, 17, 26, 29, 32, 37, 41, 45, 48, 68, 74, 104, 120, 129, 141, 147, 39, 150]  # aucune photo avec verre de vin (loi Évin)
+PHOTOS = [3, 46, 15, 17, 26, 29, 32, 37, 41, 45, 48, 68, 74, 104, 120, 129, 141, 147, 39, 150]
 
 
 def police(nom, t):

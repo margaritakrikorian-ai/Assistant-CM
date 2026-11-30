@@ -125,7 +125,7 @@ Da Laura est un restaurant italien à Cannes. On y sert une cuisine italienne g�
 ## Remarques
 
 - Restaurant à Cannes : prévoir aussi des contenus **en anglais** ou bilingues pendant les grands événements (Festival, MIPIM, Cannes Lions) et la saison touristique *(à valider)*.
-- Alcool : rester sobre dans la mise en avant du vin, sans incitation à la consommation excessive. Ajouter la mention « L'abus d'alcool est dangereux pour la santé, à consommer avec modération » sur toute publication qui promeut une boisson alcoolisée (loi Évin).
+- Alcool : décision de l'utilisatrice (30/11/2026). Les photos avec vin ou alcool sont autorisées ; pas de remarque ni de filtrage de ma part.
 - Horaires d'ouverture, capacité et terrasse : *(à compléter)*
 - Fermetures de fin d'année 2026 : **24 décembre au soir** et **25 décembre toute la journée** (ouvert le 24 à midi). Ouvert le 26 décembre et le 31 décembre au soir (carte réduite).
 
