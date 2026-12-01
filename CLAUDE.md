@@ -32,7 +32,7 @@ Réponses en français simple, courtes, sans détail technique. Dire toujours pr
 ## 2 ter. Stories « Piatti del giorno » : le plat du jour annoncé (30/11/2026)
 
 - Laura envoie le plat du jour chaque jour à l'utilisatrice, qui me l'annonce. **Pas de date** sur les stories.
-- Je choisis moi-même, dans les photos du shooting de Cannes (`photos/da-laura/cannes/`, noms parlants ; sinon `shooting-originaux/cannes/`), la photo qui ressemble le plus au plat décrit, et je dis en une phrase laquelle j'ai prise. **Si aucune photo ne correspond au plat : prendre une photo d'ambiance de l'établissement** (salle, terrasse, façade, tables dressées, épicerie). Éviter de réutiliser la même photo deux jours de suite.
+- Je choisis moi-même, dans les photos du shooting de Cannes (Drive 05 « Photos Cannes (charte Nomade) », en local `photos/da-laura/cannes/`, noms parlants ; sinon `shooting-originaux/cannes/`), la photo qui ressemble le plus au plat décrit, et je dis en une phrase laquelle j'ai prise. **Si aucune photo ne correspond au plat : prendre une photo d'ambiance de l'établissement** (salle, terrasse, façade, tables dressées, épicerie). Éviter de réutiliser la même photo deux jours de suite.
 - Mise en page : `python3 outils/story_plat_du_jour.py <photo> "<plat>" ["<description>"] ["<prix>"]` (plusieurs plats séparés par « | »). Filtre Da Laura, léger flou de cinéma et vignettage, encadré en verre fumé transparent (on devine la photo) avec « PIATTI DEL GIORNO » et le plat, « TABLE BOOKING · 04 93 38 40 51 » en bas. Ne jamais inventer un prix ou une description : n'écrire que ce qu'elle donne.
 - **Fonctionnement quotidien (01/12/2026)** : chaque jour, l'utilisatrice choisit une story (numéro 01 à 20 + format « cadre » ou « plein écran », ou un nom de photo du Drive « Photo Cannes » comme _DSC7642) et me donne les plats. Je la complète avec `python3 outils/remplir_story.py <numéro|photo> "<plat 1>|<plat 2>" ["<desc>"] ["<prix>"] --format cadre|plein-ecran`, je vérifie l'image, je l'envoie dans la conversation **et** je la range dans Drive 02 › « Stories du jour - complétées (prêtes à poster) » (`1TQbTiFaRPnLGZxIi-7VcQb5PhPlsyLft`), nommée « AAAA-MM-JJ - Story NN - <plat>.jpg ». Toujours ranger, sans attendre qu'elle le demande.
 - Modèles vierges (sans date) dans Drive 02 › « Décembre 2026 - Stories à compléter (charte Nomade) » (`1dGpdxTkUNJGDePy9z9Hjt8aQ-MTgW7Di`) : aperçus numérotés « 00 - Aperçu numéroté… », sous-dossiers « Format cadre (01 à 20) » (`1IupIO6HGqNc_AKW1NPExkQbHqeyL8SHv`) et « Format plein écran (01 à 20) » (`1PieR4v0xouwKVFUQ0x4oXfkDFCy0U4xp`). Dans le dépôt : `stories/da-laura/piatti-nomade/sans-date/`.
@@ -44,16 +44,18 @@ L'utilisatrice travaille sur iPad et retrouve tout dans son **Google Drive**, do
 
 | Dossier | Identifiant |
 |---|---|
-| 00 - SOMMAIRE | `1Go6nzO1d43L2NA_NjNoeMDoMrz6N_M7ma47-ufyoDe0` |
-| 01 - Réels | `1Nof5SKJ6b5YC_gx1bQqX8q8F4NQJ8LFL` |
+| 00 - SOMMAIRE (Google Doc, à tenir à jour après chaque rangement) | `1Stst7rsesmgHcF2CT1UQIoL_CIDcKGiyHXwzZC17ktU` |
+| programmation decembre (ex « 03 - Publications », renommé par elle) | `1-CvcCdnGGtEh6FZM34ESJ5kFjOqr4ZJg` |
+| › 01 - Réels (déplacé ici par elle) | `1Nof5SKJ6b5YC_gx1bQqX8q8F4NQJ8LFL` |
+| › 01 › Réel Da Laura (style Nomade) - Italian Food | `1MYKqaYCRO-brV4B3tZrbaWDEdAIkFrSk` |
+| › un sous-dossier par publication : Carrousel 08-12 (`1VsSN13qEoTYVGiB-QzvMNbsIDsXFe1EW`), Post 11-12 (`1daL4NLP8v3MqVn0CDUYMCsSmGcEv_8xV`), Carrousel 14-12 (`1_kUz2-PFD9ygqJwgkYCxq7SC9cG7fdwd`), Carrousel 21-12 (`1DBLUjBZN0b2oCidbAbxJdpFwbWYmt3tm`), Post 25-12 (`1Xv_QcmTJyYb0ybzGm5Qwt46loVavQ6qa`), Carrousel 29-12 (`1Vq2P7MLytyGiAj1HlrlhzDibqGltASS7`), plus les 2 dossiers Buffer | |
 | 02 - Stories Piatti del giorno | `17F4dgwTE_9mcdpDvi-GluDvMnKD2V2rl` |
-| 03 - Publications | `1-CvcCdnGGtEh6FZM34ESJ5kFjOqr4ZJg` |
-| 04 - Documents | `10fFNAWeq5ATqDy0P_nnCCN-yUj8_kL2C` |
-| 05 - Photos du restaurant | `1AtJYepSt_eqSD6IU0vlkLDDbjbzO1oj-` |
-| 05 › Shooting Cannes - filtre Da Laura (Nomade), 59 photos | `1DtuGFycmACYUyUvOf-lHIzDqALIV5y4K` |
-| 04 › Calendrier Da Laura - décembre 2026 (à envoyer à Laura).pdf, version actuelle | `1Ve5y4ebm1FNTWrfsDeezXLtA2lVDRRUN` |
-| 01 › Réel Da Laura (style Nomade) - Italian Food | `1MYKqaYCRO-brV4B3tZrbaWDEdAIkFrSk` |
+| 04 - Documents (charte Nomade à jour `10BuWiOXjbrVP9zBKJXcibneTFx38CTKJxb1Ux3S2TAs`) | `10fFNAWeq5ATqDy0P_nnCCN-yUj8_kL2C` |
+| 04 › Calendrier Da Laura - décembre 2026 (à envoyer à Laura).pdf | `1Ve5y4ebm1FNTWrfsDeezXLtA2lVDRRUN` |
+| **05 - Photos Cannes (charte Nomade)** : les 152 photos de « Photo Cannes » au filtre Nomade, même nom que l'original | `1UubazSBGYuqAMieDSv-YP4NIvnxE0d2g` |
 
+- **Ménage du 01/12/2026** : tout l'ancien (ancienne charte, stories datées, anciens modèles, vieux documents) est à la corbeille. Règle : **un seul exemplaire à jour de chaque chose**, toujours au filtre Nomade ; quand je refais quelque chose, je mets l'ancienne version à la corbeille et je mets à jour le SOMMAIRE. L'ancien dossier « 05 - Photos du restaurant » est à la corbeille (elle l'y a mis) : ne plus l'utiliser.
+- Les fichiers à la racine de « DA Laura » (PDF de tarifs, propositions, calendriers Prestige/Signature, piatti.pdf) sont à elle : je ne peux ni les déplacer ni les supprimer.
 - Envoi par `create_file` avec une référence `sha256:<empreinte>:<chemin>` (empreinte calculée avant l'appel). Limite d'environ 3 Mo par fichier : au-delà, envoyer le fichier dans la conversation.
 - Dans le dépôt : `photos/<marque>/`, `publications/<marque>/`, `stories/<marque>/`, `reels/<marque>/`, `calendriers/`.
 

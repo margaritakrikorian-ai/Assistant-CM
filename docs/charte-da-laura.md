@@ -1,65 +1,47 @@
-# Charte graphique Da Laura
+# Charte graphique Da Laura (version Nomade, à jour du 01/12/2026)
 
-> La signature visuelle de Da Laura sur Instagram, tirée du restaurant lui-même : l'enseigne, l'ardoise et les nappes en vichy. Tous les visuels (posts, stories, réels) la respectent automatiquement.
+> La seule charte en vigueur pour Da Laura. Elle remplace les versions du 24 et du 29 novembre. Elle appartient à Da Laura seulement : les autres clients ont leur propre charte.
 
-## 1. L'identité
+## 1. Le filtre « Nomade » (toutes les photos et vidéos)
 
-| Élément | Dans le restaurant | Sur Instagram |
-|---|---|---|
-| **Signature** | Enseigne « Da Laura – La cucina autentica », plaque « Specialità italiane – Dal 1992 » | « DA LAURA · la cucina autentica · dal 1992 » en pied de chaque story |
-| **Emblème** | Triangle pointe en bas avec la silhouette de Laura | Petit triangle au trait (en attendant le fichier du logo) |
-| **Écriture manuscrite** | L'ardoise « Piatti del giorno » écrite à la craie | Police **Caveat** pour les titres (« Piatti del giorno ») |
-| **Écriture classique** | Les capitales de l'enseigne | Police **Cormorant Garamond** pour les noms de plats et la signature |
-| **Motif** | Nappes et serviettes en vichy | Bandes de vichy rouge et crème (styles Duo et Polaroid) |
+Repris du réel Canva « Nomade » choisi par l'utilisatrice.
 
-## 2. Les couleurs
+- **Couleurs désaturées** : saturation réduite d'un tiers (× 0,66), balance des blancs d'origine, aucun réchauffement.
+- **Tons moyens plus profonds** (gamma 1,25).
+- **Noirs légèrement relevés** (16/255) : rendu mat, comme une pellicule.
+- **Grain fin**, qui bouge en vidéo.
+- **Aucun flou** sur les photos publiées : la netteté est conservée (seules les stories « Piatti del giorno » ont un léger flou de cinéma derrière l'encadré).
+
+Code : `appliquer_charte(img, "da-laura")` dans `outils/charte_photo.py` (réglages NOMADE : saturation 0,66, gamma 1,25, noir 16, grain 11). Vidéos : table `outils/charte-da-laura-hald.png`.
+
+Dans le Drive : les 152 photos du shooting de Cannes au filtre Nomade sont dans **DA Laura › 05 - Photos Cannes (charte Nomade)**. Les originaux (« Photo Cannes ») ne sont jamais modifiés.
+
+## 2. La typographie
+
+| Usage | Police |
+|---|---|
+| « DA LAURA », « PIATTI DEL GIORNO », couvertures à la une | **Chango**, capitales épaisses (blanc sur photo, rouge #8E1D1D sur fond crème) |
+| « ITALIAN FOOD », « TABLE BOOKING · 04 93 38 40 51 », noms des plats | **Lato Bold**, capitales espacées |
+| Descriptions des plats | Lato Regular |
+
+Pas de logo sur les réels ni sur les stories.
+
+## 3. Les couleurs
 
 | Couleur | Code | Usage |
 |---|---|---|
-| Rouge enseigne | `#8E1D1D` | Titres sur fond crème, prix, losanges séparateurs, vichy |
-| Rouge vin | `#7A1F2B` | Posts et réels (fiche marque) |
-| Crème | `#F1E6D3` | Fonds papier, textes sur photo |
-| Brun chaud | `#4A3428` | Descriptions sur fond crème |
-| Or craie | `#F2D98B` | Prix sur photo |
-| Vert olive / or doux | `#5C6B3C` / `#B8925A` | Touches discrètes (posts) |
+| Rouge enseigne | #8E1D1D | Titres sur fond crème, couvertures rouges |
+| Rouge vin | #7A1F2B | Touches sur les posts |
+| Crème | #F1E6D3 | Fonds clairs, couvertures crème |
+| Blanc | #FFFFFF | Textes sur photo |
 
-## 3. Le filtre photo (même rendu sur toutes les photos)
+## 4. Les formats
 
-Chaque photo envoyée passe par le même filtre (`outils/charte_photo.py`). Depuis le 24 novembre 2026, ce filtre est **naturel** : il respecte le rendu des photos déjà publiées sur le compte (l'ancien filtre, chaud et doré, rendait les photos trop jaunes).
+- **Publications** (posts et carrousels) : 1080 × 1350, photo seule au filtre Nomade, sans texte dessus. Un carrousel finit toujours sur le dessert.
+- **Réels** : photos qui défilent toutes les 0,5 s avec grain, « DA LAURA » au centre (Chango), « ITALIAN FOOD » dessous, « TABLE BOOKING · 04 93 38 40 51 » en bas. Outil : `outils/intro_flash.py`.
+- **Stories « Piatti del giorno »** : 1080 × 1920, pas de date. Deux formats (« cadre » et « plein écran »), 20 modèles numérotés dans Drive 02. Plats écrits dans un encadré en verre fumé transparent, « TABLE BOOKING · 04 93 38 40 51 » en bas. Outil : `outils/remplir_story.py`.
+- **Couvertures à la une** : mots en Chango, taille uniforme, versions crème et rouge (`outils/couvertures_a_la_une.py`).
 
-- **couleurs et balance des blancs d'origine** : aucun réchauffement, aucune teinte ajoutée ;
-- **contraste doux** : un peu plus de relief, sans écraser les noirs ;
-- **couleurs ternes légèrement ravivées** (« vibrance »), les couleurs déjà vives restent telles quelles ;
-- **aucun flou** : la netteté de la photo est conservée.
+## 5. Le rythme (formule Essentielle)
 
-Il est appliqué automatiquement par tous les générateurs. Pour obtenir des copies filtrées à publier telles quelles :
-`python3 outils/charte_photo.py photos/da-laura` → `photos/da-laura/charte/`.
-
-Les réglages se trouvent en haut du fichier (`CHARTE = {…}`) : les modifier change le rendu de **toutes** les photos à la fois.
-
-## 4. Les stories « Piatti del giorno » : 4 mises en page qui alternent
-
-| Style | Quand l'utiliser |
-|---|---|
-| **Suggestions** : photo plein cadre, plats écrits dessus | Le style de base, 2 à 4 plats |
-| **Duo** : photo en haut, menu sur papier crème en bas, vichy | Pour changer de rythme ; idéal avec l'enseigne ou la salle |
-| **Polaroid** : photo encadrée et inclinée, date manuscrite | Le jeudi, plus chaleureux et « souvenir » |
-| **Vedette** : un seul plat, en grand | Le samedi ou pour un plat d'exception (truffe, planche à partager) |
-
-Règles :
-- une photo peut revenir, mais **jamais deux jours de suite** et avec un **cadrage différent** (ligne `cadrage:`) ;
-- **pas de photo contenant déjà du texte** (ardoise, enseigne) derrière une liste de plats : seulement en Duo ou en Polaroid ;
-- format **1080x1920**, zones hautes et basses (250 px) laissées libres pour l'interface d'Instagram ;
-- photos d'origine en **pleine résolution** : le script prévient quand une photo est trop petite.
-
-## 5. Le rythme
-
-Contrat Essentielle adapté : **20 stories « Piatti del giorno » par mois**, du mardi au samedi (à confirmer). Les plats du jour sont récupérés au restaurant une fois par semaine, avec leurs jours, puis les images sont livrées prêtes à publier.
-
-
-## Mise à jour du 29/11/2026 : filtre et réels « Nomade » (prioritaire sur ce qui précède)
-
-À la demande de l'utilisatrice, la charte photo et vidéo de Da Laura reprend le rendu du réel Canva « Nomade » qu'elle a choisi. Ce rendu appartient à **Da Laura seulement**.
-
-- **Filtre photo et vidéo** : couleurs désaturées (saturation × 0,66), tons moyens plus profonds, noirs légèrement relevés (rendu mat de pellicule), grain fin. Photos nettes, sans flou ajouté. Code : `appliquer_charte(img, "da-laura")` dans `outils/charte_photo.py`.
-- **Réels de marque** : photos qui défilent toutes les 0,5 s, grain qui bouge, et au centre « DA LAURA » en capitales épaisses blanches (police Chango), « ITALIAN FOOD » en dessous (Lato Bold espacé), « TABLE BOOKING · 04 93 38 40 51 » en bas. Aucun logo.
+Chaque mois : 8 publications, 2 réels, 20 stories « Piatti del giorno ». Laura envoie le plat du jour, l'utilisatrice choisit la story, je la complète et je la range dans Drive 02 › « Stories du jour - complétées (prêtes à poster) ».
