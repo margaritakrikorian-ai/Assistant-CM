@@ -22,24 +22,32 @@ def police(nom, t):
     return ImageFont.truetype(str(POL / nom), t)
 
 
+def _taille():
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    t = 170
+    while max(d.textlength(m.upper(), font=police("Chango-Regular.ttf", t)) for m in MOTS) > 700:
+        t -= 2
+    return t
+
+
 def couverture(mot, v):
     im = Image.new("RGB", (W, H), v["fond"])
     d = ImageDraw.Draw(im)
     cx, cy, r = W // 2, H // 2, 455
     d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=v["trait"], width=8)
-    t = 270
-    while True:
-        f = police("CormorantGaramond-Italic.ttf", t)
-        if d.textlength(mot, font=f) <= 700 or t <= 90:
-            break
-        t -= 6
-    d.text((cx, cy - 10), mot, font=f, fill=v["texte"], anchor="mm")
+    # typographie de la charte Nomade (01/12/2026) : capitales épaisses Chango, comme « DA LAURA » sur les réels
+    texte = mot.upper()
+    t = TAILLE  # même taille pour toutes les couvertures, pour une ligne régulière à l'écran
+    f = police("Chango-Regular.ttf", t)
+    d.text((cx, cy - 10), texte, font=f, fill=v["texte"], anchor="mm")
     s = 20
     d.polygon([(cx, cy + 190 - s), (cx + s, cy + 190), (cx, cy + 190 + s), (cx - s, cy + 190)], fill=v["trait"])
     return im
 
 
 def main():
+    global TAILLE
+    TAILLE = _taille()
     planche = Image.new("RGB", (len(MOTS) * 230 + 20, 2 * 250 + 20), "#FFFFFF")
     for j, (nv, v) in enumerate(VARIANTES.items()):
         (SORTIE / nv).mkdir(parents=True, exist_ok=True)
