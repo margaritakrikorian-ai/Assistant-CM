@@ -17,12 +17,13 @@ from charte_photo import appliquer_charte  # noqa: E402
 
 R = Path(__file__).resolve().parent.parent
 SRC = R / "photos/da-laura/shooting-originaux/cannes"
-OUT = R / "stories/da-laura/piatti-nomade/2026-12"
+OUT = R / "stories/da-laura/piatti-nomade/sans-date"
 W, H = 1080, 1920
 NOIR = (20, 18, 16)
 JOURS = ["LUNDI", "MARDI", "MERCREDI", "JEUDI", "VENDREDI", "SAMEDI", "DIMANCHE"]
 # 20 jours d'ouverture (mardi-samedi, 25 fermé remplacé par le 29) et 20 photos différentes (index de la liste triée)
 DATES = [1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 22, 23, 24, 26, 29]
+AVEC_DATE = False  # 30/11/2026 : l'utilisatrice ne veut pas de date sur les stories
 PHOTOS = [3, 46, 15, 17, 26, 29, 32, 37, 41, 45, 48, 68, 74, 104, 120, 129, 141, 147, 39, 150]
 
 
@@ -57,7 +58,8 @@ def textes(d, j, y0):
     f = police("Chango-Regular.ttf", 96)
     d.text((W / 2, y0), "PIATTI", font=f, fill="white", anchor="ms")
     d.text((W / 2, y0 + 108), "DEL GIORNO", font=f, fill="white", anchor="ms")
-    espace(d, y0 + 185, date_txt(j), police("Lato-Bold.ttf", 38), 5)
+    if AVEC_DATE:
+        espace(d, y0 + 185, date_txt(j), police("Lato-Bold.ttf", 38), 5)
     espace(d, H - 140, "TABLE BOOKING  ·  04 93 38 40 51", police("Lato-Bold.ttf", 34), 4)
 
 
@@ -85,7 +87,7 @@ if __name__ == "__main__":
         (OUT / sous).mkdir(parents=True, exist_ok=True)
     for k, (j, idx) in enumerate(zip(DATES, PHOTOS)):
         ph = ImageOps.exif_transpose(Image.open(fs[idx])).convert("RGB")
-        nom = f"2026-12-{j:02d}.jpg"
+        nom = f"story-{k + 1:02d}.jpg"
         plein_ecran(ph, j).save(OUT / "plein-ecran" / nom, quality=90)
         cadre(ph, j, k).save(OUT / "cadre" / nom, quality=90)
     print(len(DATES), "stories x 2 formats dans", OUT.relative_to(R))
