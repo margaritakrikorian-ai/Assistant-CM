@@ -20,7 +20,7 @@ W, H, FPS = 1080, 1920, 30
 PHOTOS = [("table-assiettes-peintes", .5), ("facade-terrasse", .5), ("chef-dressage-4", .55), ("pates-ragu", .5), ("palourdes", .5),
           ("mur-rose-cadres", .5), ("risotto-safran-table", .5), ("gnocchi-roules", .5), ("poele-flamme-pates", .5), ("cappuccino-coeur", .5)]
 PAS = 0.5
-SOUS_TITRE = "ITALIAN FOOD"  # demandé par l'utilisatrice le 28/11/2026 (au lieu de « RESTAURANT ITALIEN »)
+SOUS_TITRE = "LA CUCINA AUTENTICA"  # demandé par l'utilisatrice le 04/12/2026 (au lieu de « ITALIAN FOOD »)
 
 
 def police(nom, t, poids=None):
