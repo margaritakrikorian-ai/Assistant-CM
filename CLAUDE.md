@@ -85,6 +85,12 @@ Ce rendu appartient à Da Laura seulement : jamais pour un autre client.
   l'utiliser pour Cannes.
 - Codes + prompt réutilisable (ChatGPT) : `charte/PROMPT_FILTRE_REELS.md`.
 
+## STORY « PIATTI DEL GIORNO » (modèle officiel, 05/12/2026) : TOUJOURS LE MÊME, SANS REDEMANDER
+Dès qu'elle envoie son plat du jour : `python3 outils/story_piatti.py photo.jpg sortie.jpg "Plat=24 €|..." [--date "Sabato 5 dicembre"] [--deja-filtree]`.
+En haut « DA LAURA » (Chango) + « LA CUCINA AUTENTICA » (Lato Bold espacé), date du jour en italien,
+encadré gris transparent avec plats et prix, en bas « TABLE BOOKING • 04 93 38 40 51 ». Filtre Nomade.
+Ne jamais changer la mise en page ; seulement la photo, la date et les plats.
+
 ## Prompts enregistrés
 - **/flying-plating** : plat qui flotte devant le décor de Cannes → `.claude/skills/flying-plating/SKILL.md`
   et `outils/flying_plating.py` (validé sur le tartare _DSC7697).
