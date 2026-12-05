@@ -61,7 +61,7 @@ def story(photo, plats, date=None, deja_filtree=False):
     y0 = 1080 - hb // 2 + 40
     y1 = y0 + hb
     box = Image.new('RGBA', (W, H)); ImageDraw.Draw(box).rounded_rectangle(
-        [x0, y0, x1, y1], 32, fill=(60, 60, 60, 150), outline=(255, 255, 255, 170), width=3)
+        [x0, y0, x1, y1], 32, fill=(60, 60, 60, 95), outline=(255, 255, 255, 150), width=3)
     im = Image.alpha_composite(im, box)
     txt = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(txt)
     blanc = (255, 255, 255, 255)
