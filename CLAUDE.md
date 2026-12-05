@@ -90,6 +90,10 @@ Dès qu'elle envoie son plat du jour : `python3 outils/story_piatti.py photo.jpg
 En haut « DA LAURA » (Chango) + « LA CUCINA AUTENTICA » (Lato Bold espacé), date du jour en italien,
 encadré gris transparent avec plats et prix, en bas « TABLE BOOKING • 04 93 38 40 51 ». Filtre Nomade.
 Ne jamais changer la mise en page ; seulement la photo, la date et les plats.
+**Modèle Canva de référence (choisi par elle le 05/12/2026)** : design `DAHc2qva72Y` « Story Piatti del giorno – modèle officiel
+(encadré plein) » : DA LAURA, la cucina autentica, date dans une pastille grise, « PIATTI DEL GIORNO » (Chango),
+plats dans un encadré gris PLEIN (#3A3A3A, opacité 0,8), « BUON APPETITO » animé, Table booking en bas.
+Chaque jour : copier ce design (copy-design), changer la date, les plats et la photo du fond. Ne pas toucher à l'original.
 
 ## Prompts enregistrés
 - **/flying-plating** : plat qui flotte devant le décor de Cannes → `.claude/skills/flying-plating/SKILL.md`
