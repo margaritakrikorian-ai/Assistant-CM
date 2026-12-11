@@ -72,6 +72,7 @@ L'utilisatrice travaille sur iPad et retrouve tout dans son **Google Drive**, do
 - Buffer a besoin d'un lien public par photo : déposer les visuels dans un sous-dossier de 03 - Publications, l'ouvrir en lecture par lien, utiliser `https://drive.usercontent.google.com/download?id=<id>&export=view` (affichage direct). **Jamais `export=download`** : Drive envoie alors le fichier « à télécharger » et Buffer n'affiche pas les photos (erreur du 30/11/2026, corrigée le 01/12). Garder le partage ouvert jusqu'à la publication, puis le refermer (Partager › Accès général › Limité).
 - Programmé : carrousel « Bienvenue chez Da Laura », mardi 1er décembre 2026 à 18h30 (post Buffer `6b0d81bfea8d93e800de7f93`, photos dans 03 › « Carrousel 01-12 - Bienvenue chez Da Laura (Buffer) »).
 - Programmé : post « Laura » jeudi 3 décembre 11h30 (Buffer `6b0d86e27ab83fa5681fea79`, photo dans 03 › « Post 03-12 - Laura (Buffer) ») ; réel « DA LAURA · Italian Food » samedi 5 décembre 18h00 (Buffer `6b0d86e7e3ada334c9cf4d1d`, vidéo 720p partagée par lien : 01 › Réel… › `1Yxdq4aGxpufR3w2RAi8t0MW2ScBsRb7c`).
+- Programmé : carrousel « Nos pâtes faites maison », vendredi 11 décembre 18h00 (Buffer `6b1c21bef0acc85badcee853`, 7 photos dont le tiramisù en dernier, liens Drive du dossier Carrousel 14-12 ; légende FR, l'utilisatrice ajoute la traduction). `upload_asset` de Buffer demande une nouvelle autorisation du connecteur : en attendant, liens Drive `export=view`.
 - Offre gratuite Buffer : 10 publications programmées au maximum en même temps.
 
 ## 4. Outils disponibles
