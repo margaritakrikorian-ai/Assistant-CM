@@ -73,6 +73,7 @@ L'utilisatrice travaille sur iPad et retrouve tout dans son **Google Drive**, do
 - Programmé : carrousel « Bienvenue chez Da Laura », mardi 1er décembre 2026 à 18h30 (post Buffer `6b0d81bfea8d93e800de7f93`, photos dans 03 › « Carrousel 01-12 - Bienvenue chez Da Laura (Buffer) »).
 - Programmé : post « Laura » jeudi 3 décembre 11h30 (Buffer `6b0d86e27ab83fa5681fea79`, photo dans 03 › « Post 03-12 - Laura (Buffer) ») ; réel « DA LAURA · Italian Food » samedi 5 décembre 18h00 (Buffer `6b0d86e7e3ada334c9cf4d1d`, vidéo 720p partagée par lien : 01 › Réel… › `1Yxdq4aGxpufR3w2RAi8t0MW2ScBsRb7c`).
 - Programmé : carrousel « Nos pâtes faites maison », vendredi 11 décembre 18h00 (Buffer `6b1c21bef0acc85badcee853`, 7 photos dont le tiramisù en dernier, liens Drive du dossier Carrousel 14-12 ; légende FR, l'utilisatrice ajoute la traduction). `upload_asset` de Buffer demande une nouvelle autorisation du connecteur : en attendant, liens Drive `export=view`.
+- Programmé : carrousel « Capodanno », mercredi 30 décembre 20h00 (Buffer `6b354acfefeef029ca308528`, 4 photos du dossier Carrousel 29-12 par liens Drive, tiramisù en dernier ; légende FR + 🇬🇧).
 - Offre gratuite Buffer : 10 publications programmées au maximum en même temps.
 
 ## 4. Outils disponibles
